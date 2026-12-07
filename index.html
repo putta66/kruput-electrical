@@ -52,7 +52,7 @@
             }
         }
         .glow-bulb {
-            filter: drop-shadow(0px 0px 12px rgba(250, 204, 21, 0.85));
+            filter: drop-shadow(0px 0px 14px rgba(250, 204, 21, 0.9));
         }
         .glass-card {
             background: rgba(255, 255, 255, 0.85);
@@ -70,8 +70,8 @@
                     <i class="fa-solid fa-bolt text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-base md:text-lg font-bold text-slate-800 leading-tight">วงจรไฟฟ้า ป.6</h1>
-                    <p class="text-xs text-slate-500">อนุกรม ขนาน & ผสม (Interactive)</p>
+                    <h1 class="text-base md:text-lg font-bold text-slate-800 leading-tight">วงจรไฟฟ้า ป.6 (สสวท.)</h1>
+                    <p class="text-xs text-slate-500">อนุกรม ขนาน & ผสม (ครูเล็กสอนวิทย์)</p>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
                     <i class="fa-solid fa-book-open mr-1.5"></i>สรุปบทเรียน
                 </button>
                 <button onclick="switchTab('quiz')" id="tab-quiz-dt" class="px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    <i class="fa-solid fa-circle-question mr-1.5"></i>แบบทดสอบ & เกม
+                    <i class="fa-solid fa-file-pen mr-1.5"></i>ข้อสอบ 30 ข้อ & เกม
                 </button>
             </nav>
         </div>
@@ -153,16 +153,16 @@
                     <div class="bg-slate-100 p-2 rounded-2xl flex items-center justify-between text-xs md:text-sm font-semibold">
                         <span class="text-slate-600 pl-2"><i class="fa-solid fa-battery-half mr-1 text-amber-500"></i>ถ่าน:</span>
                         <div class="flex items-center gap-2">
-                            <button onclick="changeBattery(-1)" class="w-8 h-8 rounded-xl bg-white text-slate-700 shadow-sm active:scale-90 flex items-center justify-center">-</button>
+                            <button onclick="changeBattery(-1)" class="w-8 h-8 rounded-xl bg-white text-slate-700 shadow-sm active:scale-90 flex items-center justify-center font-bold">-</button>
                             <span id="battery-count" class="font-bold text-brand-600">1</span>
-                            <button onclick="changeBattery(1)" class="w-8 h-8 rounded-xl bg-white text-slate-700 shadow-sm active:scale-90 flex items-center justify-center">+</button>
+                            <button onclick="changeBattery(1)" class="w-8 h-8 rounded-xl bg-white text-slate-700 shadow-sm active:scale-90 flex items-center justify-center font-bold">+</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Bulb Breakdown Simulator Controls -->
                 <div class="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
-                    <span>ทดสอบจำลองหลอดขาด (คลิกปุ่มหรือคลิกที่หลอด):</span>
+                    <span>ทดสอบจำลองหลอดขาด (คลิกที่หลอดในวงจร หรือคลิกปุ่ม):</span>
                     <div class="flex flex-wrap gap-2" id="bulb-toggle-buttons">
                         <button onclick="toggleBulbBroken(0)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition-colors">
                             หลอดที่ 1
@@ -196,6 +196,56 @@
             <div class="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 rounded-3xl p-5 text-white shadow-sm">
                 <h2 class="text-lg font-bold mb-1">สรุปสาระสำคัญประจำบทเรียน</h2>
                 <p class="text-brand-100 text-xs">วิทยาศาสตร์ ชั้นประถมศึกษาปีที่ 6 เรื่อง วงจรไฟฟ้าอนุกรม ขนาน และผสม</p>
+            </div>
+
+            <!-- Symbol Chart Component -->
+            <div class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm space-y-3">
+                <h3 class="font-bold text-sm md:text-base text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                    <i class="fa-solid fa-icons text-brand-500"></i> สัญลักษณ์อุปกรณ์ในวงจรไฟฟ้า (มาตรฐาน ป.6)
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-50 p-3 rounded-2xl text-center space-y-1">
+                        <div class="font-bold text-slate-700">เซลล์ไฟฟ้า</div>
+                        <svg viewBox="0 0 100 40" class="w-20 h-8 mx-auto">
+                            <line x1="10" y1="20" x2="40" y2="20" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="40" y1="8" x2="40" y2="32" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="55" y1="14" x2="55" y2="26" stroke="#1e293b" stroke-width="4"/>
+                            <line x1="55" y1="20" x2="90" y2="20" stroke="#1e293b" stroke-width="2"/>
+                            <text x="32" y="12" font-size="10" fill="#ef4444" font-weight="bold">+</text>
+                            <text x="60" y="12" font-size="10" fill="#1e293b" font-weight="bold">-</text>
+                        </svg>
+                        <div class="text-[10px] text-slate-500">แหล่งกำเนิดไฟฟ้า</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl text-center space-y-1">
+                        <div class="font-bold text-slate-700">หลอดไฟฟ้า</div>
+                        <svg viewBox="0 0 100 40" class="w-20 h-8 mx-auto">
+                            <line x1="10" y1="20" x2="35" y2="20" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="50" cy="20" r="14" fill="none" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="40" y1="10" x2="60" y2="30" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="40" y1="30" x2="60" y2="10" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="65" y1="20" x2="90" y2="20" stroke="#1e293b" stroke-width="2"/>
+                        </svg>
+                        <div class="text-[10px] text-slate-500">เครื่องใช้ไฟฟ้า</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl text-center space-y-1">
+                        <div class="font-bold text-slate-700">สวิตช์ (เปิด/ปิด)</div>
+                        <svg viewBox="0 0 100 40" class="w-20 h-8 mx-auto">
+                            <line x1="10" y1="20" x2="35" y2="20" stroke="#1e293b" stroke-width="2"/>
+                            <circle cx="35" cy="20" r="3" fill="#1e293b"/>
+                            <line x1="35" y1="20" x2="63" y2="8" stroke="#ef4444" stroke-width="2.5"/>
+                            <circle cx="65" cy="20" r="3" fill="#1e293b"/>
+                            <line x1="65" y1="20" x2="90" y2="20" stroke="#1e293b" stroke-width="2"/>
+                        </svg>
+                        <div class="text-[10px] text-slate-500">ตัด/ต่อ กระแสไฟ</div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl text-center space-y-1">
+                        <div class="font-bold text-slate-700">สายไฟฟ้า</div>
+                        <svg viewBox="0 0 100 40" class="w-20 h-8 mx-auto">
+                            <line x1="10" y1="20" x2="90" y2="20" stroke="#0270c7" stroke-width="3"/>
+                        </svg>
+                        <div class="text-[10px] text-slate-500">ตัวนำกระแสไฟฟ้า</div>
+                    </div>
+                </div>
             </div>
 
             <!-- Comparison Cards -->
@@ -323,9 +373,9 @@
                             </tr>
                             <tr>
                                 <td class="p-2.5 font-semibold text-slate-800">เมื่อมีหลอดขาด 1 ดวง</td>
-                                <td class="p-2.5 text-rose-600">ดับทั้งหมด</td>
-                                <td class="p-2.5 text-emerald-600">ดวงอื่นยังสว่างอยู่</td>
-                                <td class="p-2.5 text-purple-600">ดับบางส่วน หรือดับทั้งหมด (ขึ้นกับตำแหน่ง)</td>
+                                <td class="p-2.5 text-rose-600 font-medium">ดับทั้งหมด</td>
+                                <td class="p-2.5 text-emerald-600 font-medium">ดวงอื่นยังสว่างอยู่</td>
+                                <td class="p-2.5 text-purple-600 font-medium">ดับบางส่วน หรือดับทั้งหมด</td>
                             </tr>
                         </tbody>
                     </table>
@@ -340,7 +390,7 @@
             <!-- Sub Navigation Tabs -->
             <div class="flex bg-slate-200/60 p-1 rounded-2xl text-xs font-medium">
                 <button onclick="switchQuizSubTab('quiz')" id="subtab-quiz" class="flex-1 py-2.5 rounded-xl font-bold bg-white text-brand-600 shadow-sm text-center">
-                    <i class="fa-solid fa-pen-to-square mr-1.5"></i>แบบทดสอบ (5 ข้อ)
+                    <i class="fa-solid fa-file-pen mr-1.5"></i>ข้อสอบ สสวท. (30 ข้อ)
                 </button>
                 <button onclick="switchQuizSubTab('game')" id="subtab-game" class="flex-1 py-2.5 rounded-xl font-semibold text-slate-600 hover:text-slate-900 text-center">
                     <i class="fa-solid fa-gamepad mr-1.5"></i>เกมทายจำแนกวงจร
@@ -355,28 +405,39 @@
                     <div class="w-14 h-14 bg-brand-50 text-brand-500 rounded-full flex items-center justify-center mx-auto text-xl font-bold">
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
-                    <h3 class="text-base md:text-lg font-bold text-slate-800">แบบทดสอบวัดความรู้วิทยาศาสตร์ ป.6</h3>
-                    <p class="text-slate-500 text-xs max-w-xs mx-auto">ทดสอบความเข้าใจเรื่องวงจรไฟฟ้าแบบอนุกรม ขนาน และผสม พร้อมระบบตรวจคะแนนทันที</p>
-                    <button onclick="startQuiz()" class="mt-2 px-6 py-3 bg-brand-500 text-white font-bold rounded-2xl text-xs md:text-sm shadow-md shadow-brand-500/20 active:scale-95 transition-all">
-                        เริ่มทำแบบทดสอบ
-                    </button>
+                    <h3 class="text-base md:text-lg font-bold text-slate-800">แบบทดสอบวิทยาศาสตร์ ป.6 (สสวท.) เทอม 2</h3>
+                    <p class="text-slate-500 text-xs max-w-xs mx-auto">หน่วยที่ 4 เรื่อง วงจรไฟฟ้า (ชุดข้อสอบมาตรฐาน 30 ข้อ พร้อมรูปภาพประกอบและเฉลยละเอียด)</p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-2 pt-2">
+                        <button onclick="startQuiz(0, 30)" class="px-6 py-3 bg-brand-500 text-white font-bold rounded-2xl text-xs md:text-sm shadow-md shadow-brand-500/20 active:scale-95 transition-all">
+                            ทำแบบทดสอบทั้งหมด (30 ข้อ)
+                        </button>
+                        <button onclick="startQuiz(0, 10)" class="px-6 py-3 bg-slate-100 text-slate-700 font-semibold rounded-2xl text-xs md:text-sm hover:bg-slate-200 transition-all">
+                            ทดสอบชุดสั้น (10 ข้อแรก)
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Quiz Question Body -->
                 <div id="quiz-body" class="hidden space-y-4">
                     <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
-                        <span id="quiz-progress" class="font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">ข้อ 1 / 5</span>
+                        <span id="quiz-progress" class="font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">ข้อ 1 / 30</span>
                         <span id="quiz-score-live" class="font-medium text-slate-400">คะแนน: 0</span>
                     </div>
 
                     <h4 id="quiz-question" class="text-sm md:text-base font-bold text-slate-800 leading-snug">คำถามจะแสดงที่นี่...</h4>
 
+                    <!-- Dynamic Visual Diagram Container for Questions -->
+                    <div id="quiz-diagram-box" class="hidden my-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl flex flex-col items-center justify-center">
+                        <!-- SVG Diagram will be injected here -->
+                    </div>
+
                     <div id="quiz-options" class="space-y-2.5">
                         <!-- Options injected dynamically -->
                     </div>
 
-                    <div id="quiz-explanation" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs">
-                        <p class="font-bold text-slate-700 mb-0.5" id="quiz-exp-title">เฉลย & คำอธิบาย:</p>
+                    <div id="quiz-explanation" class="hidden p-3.5 rounded-2xl bg-brand-50/70 border border-brand-100 text-xs">
+                        <p class="font-bold text-brand-800 mb-0.5" id="quiz-exp-title">เฉลย & คำอธิบาย สสวท.:</p>
                         <p class="text-slate-600 leading-relaxed" id="quiz-exp-text"></p>
                     </div>
 
@@ -393,10 +454,10 @@
                         <i class="fa-solid fa-trophy"></i>
                     </div>
                     <h3 class="text-lg font-bold text-slate-800">ทำแบบทดสอบเสร็จสิ้น!</h3>
-                    <p class="text-sm text-slate-600">คะแนนของคุณ: <span id="quiz-final-score" class="font-bold text-brand-600 text-2xl">0</span> / 5</p>
+                    <p class="text-sm text-slate-600">คะแนนของคุณ: <span id="quiz-final-score" class="font-bold text-brand-600 text-2xl">0</span> / <span id="quiz-total-score">30</span></p>
                     <p id="quiz-result-msg" class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed"></p>
-                    <button onclick="startQuiz()" class="mt-2 px-6 py-2.5 bg-slate-800 text-white font-semibold rounded-xl text-xs">
-                        <i class="fa-solid fa-rotate-right mr-1"></i> ทำใหม่อีกครั้ง
+                    <button onclick="document.getElementById('quiz-intro').classList.remove('hidden'); document.getElementById('quiz-result').classList.add('hidden');" class="mt-2 px-6 py-2.5 bg-slate-800 text-white font-semibold rounded-xl text-xs">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> เลือกโหมดทำใหม่
                     </button>
                 </div>
             </div>
@@ -464,50 +525,43 @@
         let circuitType = 'series';
         let isSwitchOn = true;
         let batteryCount = 1;
-        let bulbs = [
-            { id: 0, isBroken: false },
-            { id: 1, isBroken: false },
-            { id: 2, isBroken: false }
-        ];
+        let brokenBulbs = [false, false, false]; // Bulb 1, 2, 3
 
-        // Switch Main Navigation Tabs
-        function switchTab(tabId) {
-            document.getElementById('section-sim').classList.add('hidden');
-            document.getElementById('section-lesson').classList.add('hidden');
-            document.getElementById('section-quiz').classList.add('hidden');
-
+        // Navigation Controller
+        function switchTab(tab) {
             ['sim', 'lesson', 'quiz'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.add('hidden');
+                
+                // Desktop UI
                 const dtBtn = document.getElementById(`tab-${t}-dt`);
+                if (dtBtn) {
+                    dtBtn.className = t === tab 
+                        ? 'px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white text-brand-600 shadow-sm'
+                        : 'px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+                }
+                
+                // Mobile UI
                 const mbBtn = document.getElementById(`tab-${t}-mb`);
-                if (dtBtn) dtBtn.className = "px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
-                if (mbBtn) mbBtn.className = "flex flex-col items-center gap-0.5 text-slate-400";
+                if (mbBtn) {
+                    mbBtn.className = t === tab 
+                        ? 'flex flex-col items-center gap-0.5 text-brand-600'
+                        : 'flex flex-col items-center gap-0.5 text-slate-400 hover:text-slate-600';
+                }
             });
-
-            document.getElementById(`section-${tabId}`).classList.remove('hidden');
-            
-            const activeDt = document.getElementById(`tab-${tabId}-dt`);
-            const activeMb = document.getElementById(`tab-${tabId}-mb`);
-            if (activeDt) activeDt.className = "px-4 py-1.5 rounded-xl text-xs font-semibold transition-all bg-white text-brand-600 shadow-sm";
-            if (activeMb) activeMb.className = "flex flex-col items-center gap-0.5 text-brand-600 font-bold";
+            document.getElementById(`section-${tab}`).classList.remove('hidden');
         }
 
-        // Switch Quiz Sub-tabs
-        function switchQuizSubTab(subTab) {
-            const quizContainer = document.getElementById('quiz-container');
-            const gameContainer = document.getElementById('game-container');
-            const btnQuiz = document.getElementById('subtab-quiz');
-            const btnGame = document.getElementById('subtab-game');
-
-            if (subTab === 'quiz') {
-                quizContainer.classList.remove('hidden');
-                gameContainer.classList.add('hidden');
-                btnQuiz.className = "flex-1 py-2.5 rounded-xl font-bold bg-white text-brand-600 shadow-sm text-center";
-                btnGame.className = "flex-1 py-2.5 rounded-xl font-semibold text-slate-600 hover:text-slate-900 text-center";
+        function switchQuizSubTab(sub) {
+            if (sub === 'quiz') {
+                document.getElementById('quiz-container').classList.remove('hidden');
+                document.getElementById('game-container').classList.add('hidden');
+                document.getElementById('subtab-quiz').className = "flex-1 py-2.5 rounded-xl font-bold bg-white text-brand-600 shadow-sm text-center";
+                document.getElementById('subtab-game').className = "flex-1 py-2.5 rounded-xl font-semibold text-slate-600 hover:text-slate-900 text-center";
             } else {
-                quizContainer.classList.add('hidden');
-                gameContainer.classList.remove('hidden');
-                btnGame.className = "flex-1 py-2.5 rounded-xl font-bold bg-white text-brand-600 shadow-sm text-center";
-                btnQuiz.className = "flex-1 py-2.5 rounded-xl font-semibold text-slate-600 hover:text-slate-900 text-center";
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('game-container').classList.remove('hidden');
+                document.getElementById('subtab-game').className = "flex-1 py-2.5 rounded-xl font-bold bg-white text-brand-600 shadow-sm text-center";
+                document.getElementById('subtab-quiz').className = "flex-1 py-2.5 rounded-xl font-semibold text-slate-600 hover:text-slate-900 text-center";
                 initGame();
             }
         }
@@ -515,59 +569,51 @@
         // Simulator Logic
         function setCircuitType(type) {
             circuitType = type;
-            const btnSeries = document.getElementById('mode-series');
-            const btnParallel = document.getElementById('mode-parallel');
-            const btnCombination = document.getElementById('mode-combination');
+            ['series', 'parallel', 'combination'].forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (m === type) {
+                    btn.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all bg-white text-slate-800 shadow-sm text-center";
+                } else {
+                    btn.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all text-slate-600 hover:text-slate-900 text-center";
+                }
+            });
+
+            // UI Label updates
+            const badge = document.getElementById('circuit-badge');
+            const title = document.getElementById('circuit-title-display');
             const btnBulb3 = document.getElementById('btn-bulb-3');
-            
-            btnSeries.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all text-slate-600 hover:text-slate-900 text-center";
-            btnParallel.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all text-slate-600 hover:text-slate-900 text-center";
-            btnCombination.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all text-slate-600 hover:text-slate-900 text-center";
 
             if (type === 'series') {
-                btnSeries.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all bg-white text-slate-800 shadow-sm text-center";
-                document.getElementById('circuit-badge').className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100";
-                document.getElementById('circuit-badge').innerText = "วงจรไฟฟ้าแบบอนุกรม";
-                document.getElementById('circuit-title-display').innerText = "กระแสไฟฟ้าไหลทางเดียว ผ่านหลอดไฟเรียงต่อกัน";
+                badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100";
+                badge.innerText = "วงจรไฟฟ้าแบบอนุกรม";
+                title.innerText = "กระแสไฟฟ้าไหลทางเดียว ผ่านหลอดไฟเรียงต่อกัน";
                 btnBulb3.classList.add('hidden');
-                
-                document.getElementById('obs-flow-text').innerText = "มีเส้นทางเดียว หากสายไฟหรือหลอดไฟขาดจุดใดจุดหนึ่ง กระแสไฟจะหยุดไหลทันที";
-                document.getElementById('obs-brightness-text').innerText = "ยิ่งเพิ่มหลอดไฟ ความสว่างจะลดลงเพราะต้องแบ่งแรงดันไฟฟ้ากัน";
-                document.getElementById('obs-broken-text').innerText = "หลอดที่เหลือจะ \"ดับทั้งหมด\" เนื่องจากกระแสไฟเดินไม่ครบวงจร";
             } else if (type === 'parallel') {
-                btnParallel.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all bg-white text-slate-800 shadow-sm text-center";
-                document.getElementById('circuit-badge').className = "px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-600 border border-brand-100";
-                document.getElementById('circuit-badge').innerText = "วงจรไฟฟ้าแบบขนาน";
-                document.getElementById('circuit-title-display').innerText = "กระแสไฟฟ้าแยกไหลเป็นหลายสายขนานกัน";
+                badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-600 border border-brand-100";
+                badge.innerText = "วงจรไฟฟ้าแบบขนาน";
+                title.innerText = "กระแสไฟฟ้าแยกไหลได้หลายเส้นทาง ผ่านหลอดไฟแต่ละดวง";
                 btnBulb3.classList.add('hidden');
-
-                document.getElementById('obs-flow-text').innerText = "กระแสไฟฟ้าแยกไหลได้หลายทาง อิสระต่อกัน";
-                document.getElementById('obs-brightness-text').innerText = "หลอดไฟทุกดวงได้รับแรงดันเต็มที่ จึงสว่างเท่ากันทุกดวง";
-                document.getElementById('obs-broken-text').innerText = "หลอดที่เหลือยังคง \"สว่างอยู่\" เพราะกระแสไฟยังไหลในสายอื่นได้ครบวงจร";
-            } else if (type === 'combination') {
-                btnCombination.className = "flex-1 py-2.5 rounded-xl font-semibold transition-all bg-white text-slate-800 shadow-sm text-center";
-                document.getElementById('circuit-badge').className = "px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-600 border border-purple-100";
-                document.getElementById('circuit-badge').innerText = "วงจรไฟฟ้าแบบผสม";
-                document.getElementById('circuit-title-display').innerText = "มีทั้งหลอดไฟต่ออนุกรม (หลัก) และต่อขนาน (ย่อย) ร่วมกัน";
+            } else {
+                badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-600 border border-purple-100";
+                badge.innerText = "วงจรไฟฟ้าแบบผสม";
+                title.innerText = "ผสมผสานอนุกรม (หลอดที่ 1) และขนาน (หลอดที่ 2, 3)";
                 btnBulb3.classList.remove('hidden');
-
-                document.getElementById('obs-flow-text').innerText = "กระแสไฟไหลออกจากแบตเตอรี่ผ่านหลอด 1 (อนุกรมหลัก) แล้วจึงแยกไหลผ่านหลอด 2 และ 3 (ขนาน)";
-                document.getElementById('obs-brightness-text').innerText = "หลอดหลัก (1) จะสว่างสุด เพราะกระแสทั้งหมดต้องไหลผ่าน ก่อนจะแบ่งครึ่งกันเข้าหลอด 2 และ 3";
-                document.getElementById('obs-broken-text').innerText = "ถ้าหลอด 1 ขาด จะดับหมดทั้งวงจร! แต่ถ้าหลอด 2 หรือ 3 ขาด ดวงที่เหลือในสายขนานจะยังคงสว่าง";
             }
+
             renderCircuit();
         }
 
         function toggleSwitch() {
             isSwitchOn = !isSwitchOn;
             const btn = document.getElementById('switch-btn');
-            const txt = document.getElementById('switch-text');
+            const text = document.getElementById('switch-text');
+
             if (isSwitchOn) {
                 btn.className = "py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-2";
-                txt.innerText = "สวิตช์: เปิด (ON)";
+                text.innerText = "สวิตช์: เปิด (ON)";
             } else {
-                btn.className = "py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm bg-slate-400 text-white shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2";
-                txt.innerText = "สวิตช์: ปิด (OFF)";
+                btn.className = "py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm bg-rose-500 text-white shadow-sm shadow-rose-500/20 active:scale-95 transition-all flex items-center justify-center gap-2";
+                text.innerText = "สวิตช์: ปิด (OFF)";
             }
             renderCircuit();
         }
@@ -579,270 +625,453 @@
         }
 
         function toggleBulbBroken(index) {
-            if (bulbs[index] !== undefined) {
-                bulbs[index].isBroken = !bulbs[index].isBroken;
-                renderCircuit();
-            }
+            brokenBulbs[index] = !brokenBulbs[index];
+            renderCircuit();
         }
 
         function resetCircuit() {
             isSwitchOn = true;
             batteryCount = 1;
-            bulbs = [
-                { id: 0, isBroken: false },
-                { id: 1, isBroken: false },
-                { id: 2, isBroken: false }
-            ];
-            document.getElementById('battery-count').innerText = batteryCount;
+            brokenBulbs = [false, false, false];
+            document.getElementById('battery-count').innerText = "1";
+            
             const btn = document.getElementById('switch-btn');
             btn.className = "py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm bg-emerald-500 text-white shadow-sm shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-2";
             document.getElementById('switch-text').innerText = "สวิตช์: เปิด (ON)";
+            
             renderCircuit();
         }
 
-        // Render Canvas (SVG Clean UI)
         function renderCircuit() {
             const svg = document.getElementById('svg-canvas');
-            svg.innerHTML = '';
+            
+            // Calculate Bulb Light States
+            let lightState = [false, false, false];
+            let brightnessLevel = 0;
 
-            let isCircuitWorking = false;
-            let bulb1Glowing = false;
-            let bulb2Glowing = false;
-            let bulb3Glowing = false;
-
-            if (circuitType === 'series') {
-                const anyBroken = bulbs[0].isBroken || bulbs[1].isBroken;
-                isCircuitWorking = isSwitchOn && !anyBroken;
-                bulb1Glowing = isCircuitWorking;
-                bulb2Glowing = isCircuitWorking;
-            } else if (circuitType === 'parallel') {
-                isCircuitWorking = isSwitchOn && (!bulbs[0].isBroken || !bulbs[1].isBroken);
-                bulb1Glowing = isSwitchOn && !bulbs[0].isBroken;
-                bulb2Glowing = isSwitchOn && !bulbs[1].isBroken;
-            } else if (circuitType === 'combination') {
-                const parallelActive = (!bulbs[1].isBroken || !bulbs[2].isBroken);
-                isCircuitWorking = isSwitchOn && !bulbs[0].isBroken && parallelActive;
-                bulb1Glowing = isCircuitWorking;
-                bulb2Glowing = isSwitchOn && !bulbs[0].isBroken && !bulbs[1].isBroken;
-                bulb3Glowing = isSwitchOn && !bulbs[0].isBroken && !bulbs[2].isBroken;
+            if (isSwitchOn) {
+                if (circuitType === 'series') {
+                    // All bulbs must be functional
+                    if (!brokenBulbs[0] && !brokenBulbs[1]) {
+                        lightState[0] = true;
+                        lightState[1] = true;
+                        brightnessLevel = Math.min(100, 50 * batteryCount);
+                    }
+                } else if (circuitType === 'parallel') {
+                    // Parallel bulbs operate independently
+                    lightState[0] = !brokenBulbs[0];
+                    lightState[1] = !brokenBulbs[1];
+                    brightnessLevel = Math.min(100, 75 * batteryCount);
+                } else if (circuitType === 'combination') {
+                    // Main bulb 0 in series, bulb 1 & 2 in parallel
+                    if (!brokenBulbs[0] && (!brokenBulbs[1] || !brokenBulbs[2])) {
+                        lightState[0] = true;
+                        lightState[1] = !brokenBulbs[1];
+                        lightState[2] = !brokenBulbs[2];
+                        brightnessLevel = Math.min(100, 60 * batteryCount);
+                    }
+                }
             }
 
-            let brightnessFactor = circuitType === 'series' ? Math.round((batteryCount / 2) * 100) : Math.round(batteryCount * 100);
-
+            // Update Status Banner
             const statusInd = document.getElementById('status-indicator');
             const statusTxt = document.getElementById('status-text');
             const brightTxt = document.getElementById('brightness-text');
 
-            if (isCircuitWorking) {
+            const isCircuitActive = lightState.some(s => s);
+
+            if (isCircuitActive) {
                 statusInd.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
-                statusTxt.innerText = "วงจรปิด (กระแสไหลครบวงจร)";
                 statusTxt.className = "text-emerald-600 font-bold";
+                statusTxt.innerText = "วงจรปิด (ครบวงจร กระแสไฟฟ้าไหล)";
+                brightTxt.innerText = `${brightnessLevel}%`;
             } else {
                 statusInd.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
-                statusTxt.innerText = "วงจรเปิด (กระแสไฟไม่ไหล)";
-                statusTxt.className = "text-rose-600 font-bold";
+                statusTxt.className = "text-rose-500 font-bold";
+                statusTxt.innerText = !isSwitchOn ? "วงจรเปิด (สวิตช์ปิดอยู่)" : "วงจรเปิด (เกิดจุดขาดในวงจร)";
+                brightTxt.innerText = "0%";
             }
 
-            brightTxt.innerText = isCircuitWorking ? `${brightnessFactor}%` : "0%";
+            // Update Observation text
+            updateObservationText();
+
+            // Draw Dynamic SVG
+            let svgHTML = '';
+            
+            if (circuitType === 'series') {
+                svgHTML = drawSeriesSVG(lightState, isCircuitActive);
+            } else if (circuitType === 'parallel') {
+                svgHTML = drawParallelSVG(lightState, isCircuitActive);
+            } else {
+                svgHTML = drawCombinationSVG(lightState, isCircuitActive);
+            }
+
+            svg.innerHTML = svgHTML;
+        }
+
+        function updateObservationText() {
+            const obsFlow = document.getElementById('obs-flow-text');
+            const obsBright = document.getElementById('obs-brightness-text');
+            const obsBroken = document.getElementById('obs-broken-text');
 
             if (circuitType === 'series') {
-                renderSeriesSVG(svg, isCircuitWorking, bulb1Glowing, bulb2Glowing);
+                obsFlow.innerText = "มีเส้นทางเดียว หากสายไฟหรือหลอดไฟขาดจุดใดจุดหนึ่ง กระแสไฟจะหยุดไหลทันที";
+                obsBright.innerText = `มีถ่าน ${batteryCount} ก้อน ความสว่างหลอดละ ${Math.min(100, 50 * batteryCount)}% (ยิ่งเพิ่มหลอด ความสว่างยิ่งลดลง)`;
+                obsBroken.innerText = (brokenBulbs[0] || brokenBulbs[1]) 
+                    ? "ดับทั้งหมดทันที! เนื่องจากหลอดไฟต่อเรียงเป็นสายเดียว เมื่อขาดเพียง 1 หลอดทำให้วงจรเปิด" 
+                    : "หากหลอดใดหลอดหนึ่งขาด หลอดที่เหลือจะ 'ดับทั้งหมด'";
             } else if (circuitType === 'parallel') {
-                renderParallelSVG(svg, isCircuitWorking, bulb1Glowing, bulb2Glowing);
-            } else if (circuitType === 'combination') {
-                renderCombinationSVG(svg, isCircuitWorking, bulb1Glowing, bulb2Glowing, bulb3Glowing);
+                obsFlow.innerText = "มีกระแสไฟฟ้าแยกไหลได้หลายเส้นทางในแต่ละแขนง";
+                obsBright.innerText = `มีถ่าน ${batteryCount} ก้อน ความสว่างทุกหลอดสว่างเต็มที่ ${Math.min(100, 75 * batteryCount)}% เท่ากันเสมอ`;
+                obsBroken.innerText = (brokenBulbs[0] || brokenBulbs[1]) 
+                    ? "หลอดที่เหลือยังคงสว่างอยู่! เพราะแต่ละแขนงมีเส้นทางกระแสไฟแยกกันอย่างอิสระ" 
+                    : "หากหลอดใดหลอดหนึ่งขาด หลอดในแขนงอื่นจะ 'ยังคงสว่างอยู่'";
+            } else {
+                obsFlow.innerText = "มีทั้งสายหลัก (อนุกรม) และสายแยกแขนง (ขนาน) ในวงจรเดียวกัน";
+                obsBright.innerText = "ความสว่างหลอดสายหลักจะมากกว่าหลอดในสายแยกขนาน";
+                obsBroken.innerText = brokenBulbs[0] 
+                    ? "หลอดหลัก (1) ขาด ดับทั้งหมด! เพราะคุมกระแสไฟสายหลัก" 
+                    : (brokenBulbs[1] || brokenBulbs[2] ? "หลอดในสายขนานขาด 1 ดวง อีกดวงในสายขนานยังคงสว่างได้" : "หลอด 1 เป็นสายหลัก ถ้าขาดจะดับหมด หากหลอด 2 หรือ 3 ขาด อีกดวงยังสว่างอยู่");
             }
         }
 
-        function renderSeriesSVG(svg, isWorking, b1On, b2On) {
-            const wireColor = isWorking ? "#0270c7" : "#cbd5e1";
-            const wireClass = isWorking ? "wire-anim" : "";
-
-            let html = `
-                <path d="M 100 270 L 100 110 L 550 110 L 550 270 Z" 
-                      fill="none" stroke="${wireColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-                
-                ${isWorking ? `<path d="M 100 270 L 100 110 L 550 110 L 550 270 Z" 
-                      fill="none" stroke="#bae0fd" stroke-width="3" class="${wireClass}" stroke-dasharray="8 8" />` : ''}
-
-                ${isWorking ? `
-                    <polygon points="100,180 93,195 107,195" fill="#0270c7" />
-                    <polygon points="325,110 310,103 310,117" fill="#0270c7" />
-                    <polygon points="550,180 557,165 543,165" fill="#0270c7" />
-                ` : ''}
-
-                <g transform="translate(275, 245)" class="cursor-pointer" onclick="changeBattery(1)">
-                    <rect x="0" y="0" width="100" height="46" rx="10" fill="#1e293b" />
-                    <rect x="8" y="5" width="84" height="36" rx="6" fill="#f59e0b" />
-                    <rect x="94" y="15" width="8" height="16" rx="2" fill="#94a3b8" />
-                    <text x="50" y="27" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">${batteryCount}x ถ่าน</text>
-                    <text x="-15" y="28" fill="#0270c7" font-weight="bold" font-size="18">+</text>
-                    <text x="112" y="28" fill="#64748b" font-weight="bold" font-size="18">-</text>
-                </g>
-
-                <g transform="translate(100, 210)">
-                    <circle cx="0" cy="-18" r="5" fill="#64748b" />
-                    <circle cx="0" cy="18" r="5" fill="#64748b" />
-                    ${isSwitchOn ? 
-                        `<line x1="0" y1="-18" x2="0" y2="18" stroke="#10b981" stroke-width="5" />` : 
-                        `<line x1="0" y1="18" x2="-22" y2="-12" stroke="#ef4444" stroke-width="5" />`}
-                </g>
-
-                ${renderBulbSVG(220, 110, 0, b1On, bulbs[0].isBroken)}
-                ${renderBulbSVG(430, 110, 1, b2On, bulbs[1].isBroken)}
-            `;
-            svg.innerHTML = html;
-        }
-
-        function renderParallelSVG(svg, isWorking, b1On, b2On) {
-            const wireColorMain = isWorking ? "#0270c7" : "#cbd5e1";
-
-            let html = `
-                <path d="M 120 280 L 530 280" fill="none" stroke="${wireColorMain}" stroke-width="5" />
-                <path d="M 120 110 L 120 280" fill="none" stroke="${wireColorMain}" stroke-width="5" />
-                <path d="M 530 110 L 530 280" fill="none" stroke="${wireColorMain}" stroke-width="5" />
-
-                <path d="M 120 125 L 530 125" fill="none" stroke="${b1On ? "#0270c7" : "#cbd5e1"}" stroke-width="4" />
-                <path d="M 120 205 L 530 205" fill="none" stroke="${b2On ? "#0270c7" : "#cbd5e1"}" stroke-width="4" />
-
-                <circle cx="120" cy="125" r="5" fill="#1e293b" />
-                <circle cx="530" cy="125" r="5" fill="#1e293b" />
-                <circle cx="120" cy="205" r="5" fill="#1e293b" />
-                <circle cx="530" cy="205" r="5" fill="#1e293b" />
-
-                ${b1On ? `<path d="M 120 125 L 530 125" fill="none" stroke="#bae0fd" stroke-width="3" class="wire-anim" stroke-dasharray="8 8" />` : ''}
-                ${b2On ? `<path d="M 120 205 L 530 205" fill="none" stroke="#bae0fd" stroke-width="3" class="wire-anim" stroke-dasharray="8 8" />` : ''}
-
-                <g transform="translate(265, 258)" class="cursor-pointer" onclick="changeBattery(1)">
-                    <rect x="0" y="0" width="100" height="44" rx="10" fill="#1e293b" />
-                    <rect x="8" y="5" width="84" height="34" rx="6" fill="#f59e0b" />
-                    <rect x="94" y="14" width="8" height="16" rx="2" fill="#94a3b8" />
-                    <text x="50" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">${batteryCount}x ถ่าน</text>
-                    <text x="-15" y="27" fill="#0270c7" font-weight="bold" font-size="18">+</text>
-                    <text x="112" y="27" fill="#64748b" font-weight="bold" font-size="18">-</text>
-                </g>
-
-                <g transform="translate(120, 240)">
-                    <circle cx="0" cy="-14" r="4" fill="#64748b" />
-                    <circle cx="0" cy="14" r="4" fill="#64748b" />
-                    ${isSwitchOn ? 
-                        `<line x1="0" y1="-14" x2="0" y2="14" stroke="#10b981" stroke-width="4" />` : 
-                        `<line x1="0" y1="14" x2="-18" y2="-10" stroke="#ef4444" stroke-width="4" />`}
-                </g>
-
-                ${renderBulbSVG(325, 125, 0, b1On, bulbs[0].isBroken)}
-                ${renderBulbSVG(325, 205, 1, b2On, bulbs[1].isBroken)}
-            `;
-            svg.innerHTML = html;
-        }
-
-        function renderCombinationSVG(svg, isWorking, b1On, b2On, b3On) {
-            const wireMainColor = isWorking ? "#0270c7" : "#cbd5e1";
-            
-            let html = `
-                <path d="M 80 270 L 80 110 L 260 110" fill="none" stroke="${wireMainColor}" stroke-width="5" />
-                <path d="M 80 270 L 570 270 L 570 160" fill="none" stroke="${wireMainColor}" stroke-width="5" />
-
-                <path d="M 260 110 L 360 110 L 360 70 L 570 70 L 570 160" fill="none" stroke="${b2On ? "#0270c7" : "#cbd5e1"}" stroke-width="4" />
-                <path d="M 360 110 L 360 160 L 570 160" fill="none" stroke="${b3On ? "#0270c7" : "#cbd5e1"}" stroke-width="4" />
-                
-                <path d="M 260 110 L 360 110" fill="none" stroke="${b1On ? "#0270c7" : "#cbd5e1"}" stroke-width="5" />
-
-                <circle cx="360" cy="110" r="5" fill="#1e293b" />
-                <circle cx="570" cy="160" r="5" fill="#1e293b" />
-
-                ${b1On ? `<path d="M 80 270 L 80 110 L 360 110" fill="none" stroke="#bae0fd" stroke-width="3" class="wire-anim" stroke-dasharray="8 8" />` : ''}
-                ${b2On ? `<path d="M 360 110 L 360 70 L 570 70 L 570 160" fill="none" stroke="#bae0fd" stroke-width="3" class="wire-anim" stroke-dasharray="8 8" />` : ''}
-                ${b3On ? `<path d="M 360 110 L 360 160 L 570 160" fill="none" stroke="#bae0fd" stroke-width="3" class="wire-anim" stroke-dasharray="8 8" />` : ''}
-
-                <g transform="translate(280, 248)" class="cursor-pointer" onclick="changeBattery(1)">
-                    <rect x="0" y="0" width="100" height="44" rx="10" fill="#1e293b" />
-                    <rect x="8" y="5" width="84" height="34" rx="6" fill="#f59e0b" />
-                    <rect x="94" y="14" width="8" height="16" rx="2" fill="#94a3b8" />
-                    <text x="50" y="26" text-anchor="middle" fill="#ffffff" font-weight="bold" font-size="13">${batteryCount}x ถ่าน</text>
-                    <text x="-15" y="27" fill="#0270c7" font-weight="bold" font-size="18">+</text>
-                    <text x="112" y="27" fill="#64748b" font-weight="bold" font-size="18">-</text>
-                </g>
-
-                <g transform="translate(80, 210)">
-                    <circle cx="0" cy="-14" r="4" fill="#64748b" />
-                    <circle cx="0" cy="14" r="4" fill="#64748b" />
-                    ${isSwitchOn ? 
-                        `<line x1="0" y1="-14" x2="0" y2="14" stroke="#10b981" stroke-width="4" />` : 
-                        `<line x1="0" y1="14" x2="-18" y2="-10" stroke="#ef4444" stroke-width="4" />`}
-                </g>
-
-                ${renderBulbSVG(180, 110, 0, b1On, bulbs[0].isBroken, "หลัก (อนุกรม)")}
-                ${renderBulbSVG(460, 70, 1, b2On, bulbs[1].isBroken, "ย่อย A (ขนาน)")}
-                ${renderBulbSVG(460, 160, 2, b3On, bulbs[2].isBroken, "ย่อย B (ขนาน)")}
-            `;
-            svg.innerHTML = html;
-        }
-
-        function renderBulbSVG(cx, cy, index, isOn, isBroken, customLabel) {
-            const glowClass = isOn ? "glow-bulb" : "";
-            const bulbFill = isOn ? "#facc15" : (isBroken ? "#e2e8f0" : "#f8fafc");
-            const strokeColor = isBroken ? "#f43f5e" : "#64748b";
-            const labelText = customLabel || `หลอดที่ ${index + 1}`;
+        // SVG Render Utilities
+        function drawSeriesSVG(lightState, isCircuitActive) {
+            const wireColor = isCircuitActive ? "#0c8de9" : "#cbd5e1";
+            const wireAnimClass = isCircuitActive ? "wire-anim" : "";
 
             return `
-                <g transform="translate(${cx}, ${cy})" class="cursor-pointer" onclick="toggleBulbBroken(${index})">
-                    ${isOn ? `<circle cx="0" cy="0" r="28" fill="#fef08a" opacity="0.4" class="animate-pulse"/>` : ''}
+                <!-- Main Wire Loop -->
+                <path d="M 100 280 L 100 80 L 550 80 L 550 280 Z" fill="none" stroke="${wireColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="${wireAnimClass}"/>
+                
+                <!-- Battery Group -->
+                <g transform="translate(325, 280)">
+                    <rect x="-60" y="-18" width="120" height="36" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                    <rect x="-52" y="-12" width="104" height="24" rx="4" fill="#eab308"/>
+                    <text x="-25" y="4" font-size="12" font-weight="bold" fill="#1e293b">ถ่านไฟฉาย (${batteryCount} ก้อน)</text>
+                    <text x="-48" y="5" font-size="14" font-weight="bold" fill="#ef4444">+</text>
+                    <text x="40" y="5" font-size="14" font-weight="bold" fill="#ffffff">-</text>
+                </g>
 
-                    <rect x="-12" y="8" width="24" height="14" rx="3" fill="#64748b" />
-                    <circle cx="0" cy="-4" r="20" fill="${bulbFill}" stroke="${strokeColor}" stroke-width="2.5" class="${glowClass}" />
+                <!-- Switch Group -->
+                <g transform="translate(100, 180)" class="cursor-pointer" onclick="toggleSwitch()">
+                    <circle cx="0" cy="-30" r="5" fill="#1e293b"/>
+                    <circle cx="0" cy="30" r="5" fill="#1e293b"/>
+                    <line x1="0" y1="30" x2="${isSwitchOn ? '0' : '-25'}" y2="${isSwitchOn ? '-30' : '-20'}" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                    <text x="-45" y="5" font-size="11" font-weight="bold" fill="#ef4444">${isSwitchOn ? 'สวิตช์ปิด (ON)' : 'สวิตช์เปิด (OFF)'}</text>
+                </g>
+
+                <!-- Bulb 1 -->
+                ${renderBulbGraphic(250, 80, 1, lightState[0], brokenBulbs[0])}
+
+                <!-- Bulb 2 -->
+                ${renderBulbGraphic(420, 80, 2, lightState[1], brokenBulbs[1])}
+            `;
+        }
+
+        function drawParallelSVG(lightState, isCircuitActive) {
+            const wireColor = isCircuitActive ? "#0c8de9" : "#cbd5e1";
+            const wireAnimClass = isCircuitActive ? "wire-anim" : "";
+
+            return `
+                <!-- Outer Loop Main Wires -->
+                <path d="M 100 280 L 100 80 L 550 80 L 550 280 Z" fill="none" stroke="${wireColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="${wireAnimClass}"/>
+                
+                <!-- Parallel Branch 2 Wire -->
+                <path d="M 100 180 L 550 180" fill="none" stroke="${wireColor}" stroke-width="5" class="${wireAnimClass}"/>
+                
+                <!-- Branch Junction Points -->
+                <circle cx="100" cy="180" r="6" fill="#0270c7"/>
+                <circle cx="550" cy="180" r="6" fill="#0270c7"/>
+
+                <!-- Battery Group -->
+                <g transform="translate(325, 280)">
+                    <rect x="-60" y="-18" width="120" height="36" rx="8" fill="#1e293b"/>
+                    <rect x="-52" y="-12" width="104" height="24" rx="4" fill="#eab308"/>
+                    <text x="-25" y="4" font-size="12" font-weight="bold" fill="#1e293b">ถ่านไฟฉาย (${batteryCount} ก้อน)</text>
+                    <text x="-48" y="5" font-size="14" font-weight="bold" fill="#ef4444">+</text>
+                    <text x="40" y="5" font-size="14" font-weight="bold" fill="#ffffff">-</text>
+                </g>
+
+                <!-- Switch Group -->
+                <g transform="translate(100, 230)" class="cursor-pointer" onclick="toggleSwitch()">
+                    <line x1="0" y1="20" x2="${isSwitchOn ? '0' : '-20'}" y2="${isSwitchOn ? '-20' : '-10'}" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Bulb 1 (Top Branch) -->
+                ${renderBulbGraphic(325, 80, 1, lightState[0], brokenBulbs[0])}
+
+                <!-- Bulb 2 (Middle Branch) -->
+                ${renderBulbGraphic(325, 180, 2, lightState[1], brokenBulbs[1])}
+            `;
+        }
+
+        function drawCombinationSVG(lightState, isCircuitActive) {
+            const wireColor = isCircuitActive ? "#0c8de9" : "#cbd5e1";
+            const wireAnimClass = isCircuitActive ? "wire-anim" : "";
+
+            return `
+                <!-- Main Series Line -->
+                <path d="M 100 280 L 100 80 L 300 80" fill="none" stroke="${wireColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="${wireAnimClass}"/>
+                
+                <!-- Parallel Junction Branch Split -->
+                <path d="M 300 80 L 300 180 M 300 80 L 400 80 L 550 80 L 550 280 L 100 280" fill="none" stroke="${wireColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="${wireAnimClass}"/>
+                <path d="M 300 180 L 550 180" fill="none" stroke="${wireColor}" stroke-width="5" class="${wireAnimClass}"/>
+
+                <!-- Junction Points -->
+                <circle cx="300" cy="80" r="6" fill="#9333ea"/>
+                <circle cx="550" cy="180" r="6" fill="#9333ea"/>
+
+                <!-- Battery -->
+                <g transform="translate(325, 280)">
+                    <rect x="-60" y="-18" width="120" height="36" rx="8" fill="#1e293b"/>
+                    <rect x="-52" y="-12" width="104" height="24" rx="4" fill="#eab308"/>
+                    <text x="-25" y="4" font-size="12" font-weight="bold" fill="#1e293b">ถ่านไฟฉาย (${batteryCount} ก้อน)</text>
+                </g>
+
+                <!-- Bulb 1 (Main Series Bulb) -->
+                ${renderBulbGraphic(200, 80, 1, lightState[0], brokenBulbs[0])}
+
+                <!-- Bulb 2 (Parallel Branch Top) -->
+                ${renderBulbGraphic(425, 80, 2, lightState[1], brokenBulbs[1])}
+
+                <!-- Bulb 3 (Parallel Branch Bottom) -->
+                ${renderBulbGraphic(425, 180, 3, lightState[2], brokenBulbs[2])}
+            `;
+        }
+
+        function renderBulbGraphic(x, y, num, isLit, isBroken) {
+            const glowClass = isLit ? "glow-bulb" : "";
+            const bulbFill = isLit ? "#fef08a" : (isBroken ? "#fecdd3" : "#f1f5f9");
+            const strokeColor = isBroken ? "#f43f5e" : (isLit ? "#eab308" : "#64748b");
+
+            return `
+                <g transform="translate(${x}, ${y})" class="cursor-pointer" onclick="toggleBulbBroken(${num - 1})">
+                    <!-- Glow Aura -->
+                    ${isLit ? `<circle cx="0" cy="0" r="32" fill="#fde047" opacity="0.35" class="animate-pulse"/>` : ''}
                     
+                    <!-- Socket Base -->
+                    <rect x="-12" y="16" width="24" height="12" rx="3" fill="#475569"/>
+                    
+                    <!-- Glass Bulb Container -->
+                    <circle cx="0" cy="0" r="22" fill="${bulbFill}" stroke="${strokeColor}" stroke-width="3" class="${glowClass}"/>
+                    
+                    <!-- Filament / Broken Cross -->
                     ${isBroken ? `
-                        <path d="M -7 -11 L 7 3 M 7 -11 L -7 3" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
-                        <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#f43f5e">หลอดขาด</text>
+                        <path d="M -10 -10 L 10 10 M 10 -10 L -10 10" stroke="#f43f5e" stroke-width="3"/>
+                        <text x="0" y="-28" text-anchor="middle" font-size="10" font-weight="bold" fill="#f43f5e">หลอดขาด</text>
                     ` : `
-                        <path d="M -6 4 L -2 -7 L 2 -7 L 6 4" fill="none" stroke="${isOn ? '#d97706' : '#94a3b8'}" stroke-width="2" />
-                        <text x="0" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#64748b">${labelText}</text>
+                        <path d="M -8 8 L -3 -6 L 3 -6 L 8 8" fill="none" stroke="${isLit ? '#d97706' : '#94a3b8'}" stroke-width="2"/>
+                        <text x="0" y="-28" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">หลอดที่ ${num}</text>
                     `}
                 </g>
             `;
         }
 
-        // QUIZ DATA & CONTROLLER
+        // ================= QUIZ DATA & CONTROLLER =================
+        // Complete 30 Questions matching attached SOT (สสวท.) test paper
         const quizQuestions = [
             {
-                q: "1. การต่อหลอดไฟแบบใดที่เมื่อหลอดไฟดวงหนึ่งขาด แล้วหลอดไฟดวงที่เหลือจะยังคงสว่างอยู่?",
-                options: ["แบบอนุกรม", "แบบขนาน", "แบบผสม", "ดับทั้งหมดทุกกรณี"],
+                q: "1. ส่วนประกอบพื้นฐานของวงจรไฟฟ้าอย่างง่าย ที่ทำให้หลอดไฟสว่างได้คือข้อใด?",
+                options: ["ก. เซลล์ไฟฟ้า สวิตช์ และแม่เหล็ก", "ข. เซลล์ไฟฟ้า สายไฟฟ้า และหลอดไฟ", "ค. สายไฟฟ้า หลอดไฟฟ้า และแม่เหล็ก", "ง. หลอดไฟฟ้า สวิตช์ และสายไฟฟ้า โดยไม่มีแหล่งกำเนิดไฟฟ้า"],
                 answer: 1,
-                exp: "การต่อแบบขนาน กระแสไฟฟ้าจะมีหลายเส้นทางแยกไหล เมื่อหลอดไฟดวงหนึ่งขาด เส้นทางอื่นยังคงสมบูรณ์ กระแสไฟจึงไหลผ่านหลอดที่เหลือได้ปกติ"
+                exp: "วงจรอย่างง่ายประกอบด้วย 3 ส่วนหลัก ได้แก่ เซลล์ไฟฟ้า (แหล่งกำเนิดพลังงาน) สายไฟฟ้า (ตัวนำไฟฟ้า) และหลอดไฟฟ้า (เครื่องใช้ไฟฟ้า)"
             },
             {
-                q: "2. วงจรไฟฟ้าภายในบ้านเรือนส่วนใหญ่ นิยมต่อเครื่องใช้ไฟฟ้าด้วยรูปแบบใด?",
-                options: ["แบบอนุกรม", "แบบขนาน", "แบบผสมเปิด-ปิด", "แบบตามใจชอบ"],
-                answer: 1,
-                exp: "บ้านเรือนใช้วงจรแบบขนาน เพื่อให้สามารถเปิด-ปิด เครื่องใช้ไฟฟ้าแต่ละชนิดได้อย่างอิสระ หากชิ้นใดเสีย ชิ้นอื่นจะยังทำงานได้ตามปกติ"
+                q: "2. พิจารณาแผนภาพวงจรไฟฟ้า อุปกรณ์ที่ตำแหน่ง X (เชื่อมต่อเซลล์ไฟฟ้า) มีหน้าที่สำคัญอย่างไร?",
+                diagramType: "battery",
+                options: ["ก. ควบคุมการเปิดและปิดวงจร", "ข. เปลี่ยนพลังงานไฟฟ้าเป็นแสง", "ค. เชื่อมต่ออุปกรณ์ไฟฟ้าเข้าด้วยกัน", "ง. เป็นแหล่งพลังงานไฟฟ้าให้แก่วงจร"],
+                answer: 3,
+                exp: "X คือ เซลล์ไฟฟ้า ทำหน้าที่เป็นแหล่งพลังงานไฟฟ้าให้แก่วงจรไฟฟ้า"
             },
             {
-                q: "3. หากเพิ่มจำนวนหลอดไฟใน 'วงจรไฟฟ้าแบบอนุกรม' ผลจะเกิดอะไรขึ้นกับความสว่าง?",
-                options: ["สว่างมากขึ้นทุกดวง", "ความสว่างเท่าเดิมทุกดวง", "ความสว่างของทุกดวงจะลดลง", "หลอดไฟจะดับทันที"],
+                q: "3. เพราะเหตุใดสายไฟฟ้าจึงนิยมใช้ทองแดงเป็นแกน และมีพลาสติกหุ้มภายนอก?",
+                options: ["ก. ทองแดงนำไฟฟ้าได้ดี ส่วนพลาสติกเป็นฉนวนไฟฟ้า", "ข. ทองแดงเป็นฉนวน ส่วนพลาสติกนำไฟฟ้าได้ดี", "ค. ทองแดงและพลาสติกนำไฟฟ้าได้ดีเท่ากัน", "ง. พลาสติกสามารถเพิ่มพลังงานไฟฟ้าได้"],
+                answer: 0,
+                exp: "ทองแดงเป็นตัวนำไฟฟ้าที่ดี ยินยอมให้กระแสไฟไหลผ่านได้ ส่วนพลาสติกเป็นฉนวนไฟฟ้า ป้องกันอันตรายจากไฟฟ้าช็อต"
+            },
+            {
+                q: "4. พิจารณาอุปกรณ์ X ในแผนภาพ (อุปกรณ์ที่มีคันเลื่อนเปิด-ปิด) อุปกรณ์ X ทำหน้าที่อะไร?",
+                diagramType: "switch",
+                options: ["ก. เพิ่มพลังงานไฟฟ้าให้แก่วงจร", "ข. เปลี่ยนพลังงานไฟฟ้าเป็นแสง", "ค. ควบคุมการเปิดและปิดวงจรไฟฟ้า", "ง. เพิ่มจำนวนเซลล์ไฟฟ้า"],
                 answer: 2,
-                exp: "ในวงจรอนุกรม แรงดันไฟฟ้าจากแบตเตอรี่จะถูกแบ่งปันไปตามจำนวนหลอดไฟ ยิ่งเพิ่มหลอดไฟ แรงดันต่อหลอดจะลดลง ทำให้ความสว่างลดลง"
+                exp: "X คือ สวิตช์ ทำหน้าที่ควบคุมการเปิด-ปิดวงจร เพื่อให้กระแสไฟฟ้าไหลหรือหยุดไหลในวงจร"
             },
             {
-                q: "4. วงจรไฟฟ้าแบบผสม เกิดจากการรวมกันของวงจรแบบใด?",
-                options: ["อนุกรม + ขนาน", "อนุกรม + วงรี", "ขนาน + วงกลม", "สลับสาย + สายดิน"],
-                answer: 0,
-                exp: "วงจรไฟฟ้าแบบผสม (Combined Circuit) คือวงจรที่นำการต่อแบบอนุกรมและการต่อแบบขนานมารวมกันในวงจรไฟฟ้าเดียว"
+                q: "5. เมื่อหลอดไฟฟ้าชนิดไส้สว่าง จะเกิดการเปลี่ยนรูปพลังงานตามข้อใด?",
+                options: ["ก. พลังงานแสงเป็นพลังงานไฟฟ้า", "ข. พลังงานไฟฟ้าเป็นพลังงานแสงและความร้อน", "ค. พลังงานเคมีเป็นพลังงานไฟฟ้า", "ง. พลังงานความร้อนเป็นพลังงานกล"],
+                answer: 1,
+                exp: "หลอดไฟฟ้าชนิดไส้ เปลี่ยนพลังงานไฟฟ้าเป็นพลังงานแสง และมีผลพลอยได้คือพลังงานความร้อนเกิดขึ้น"
             },
             {
-                q: "5. ในวงจรแบบผสม หากหลอดไฟตัวหลักที่ต่ออยู่บนเส้นทางอนุกรมเกิด 'ขาด' จะส่งผลอย่างไร?",
-                options: ["หลอดไฟที่เหลือดับทั้งหมด", "หลอดที่เหลือยังสว่างปกติ", "หลอดที่เหลือสว่างมากขึ้น", "แบตเตอรี่ระเบิด"],
+                q: "6. ข้อใดอธิบายลักษณะของวงจรไฟฟ้าปิดได้ถูกต้อง?",
+                options: ["ก. สายไฟฟ้าบางอย่างน้อยหนึ่งตำแหน่ง", "ข. สวิตช์ตัดเส้นทางการไหลของกระแสไฟฟ้า", "ค. อุปกรณ์ไฟฟ้าเชื่อมต่อกับแหล่งกำเนิดเพียงข้อเดียว", "ง. มีเส้นทางต่อเนื่องให้กระแสไฟฟ้าไหลครบวงจร"],
+                answer: 3,
+                exp: "วงจรปิด (Closed Circuit) คือวงจรที่มีเส้นทางเชื่อมต่อกันอย่างต่อเนื่อง ทำให้กระแสไฟฟ้าไหลครบวงจรและเครื่องใช้ไฟฟ้าทำงานได้"
+            },
+            {
+                q: "7. พิจารณาแผนภาพวงจรไฟฟ้า A (สวิตช์ปิด/สับลง) และ B (สวิตช์เปิด/ยกขึ้น) หลอดไฟฟ้าในวงจรใดจะสว่าง?",
+                diagramType: "ab_switches",
+                options: ["ก. วงจร A เท่านั้น", "ข. วงจร B เท่านั้น", "ค. ทั้งวงจร A และ B", "ง. ไม่สว่างทั้งสองวงจร"],
                 answer: 0,
-                exp: "เพราะหลอดหลักต่อแบบอนุกรมคุมสายทางเดินหลักของกระแสไฟทั้งหมด เมื่อหลอดนี้ขาด กระแสไฟฟ้าจะไม่สามารถไหลไปยังส่วนขนานที่เหลือได้ จึงดับทั้งหมด"
+                exp: "วงจร A สวิตช์ปิด (สับลง) กระแสไฟไหลครบวงจร หลอดไฟจึงสว่าง ส่วนวงจร B สวิตช์เปิด (วงจรขาด) หลอดไฟไม่สว่าง"
+            },
+            {
+                q: "8. เส้นยาวในสัญลักษณ์เซลล์ไฟฟ้าแทนสิ่งใด?",
+                options: ["ก. ขั้วลบ", "ข. สายไฟฟ้า", "ค. ขั้วบวก", "ง. สวิตช์ไฟฟ้า"],
+                answer: 2,
+                exp: "สัญลักษณ์เซลล์ไฟฟ้า: เส้นขีดสัญลักษณ์ยาวแทน ขั้วบวก (+) และเส้นขีดสั้นหนาแทน ขั้วลบ (-)"
+            },
+            {
+                q: "9. พิจารณาช่องว่างที่ตำแหน่ง X หากนำวัสดุมาเชื่อมต่อ วัสดุชนิดใดจะทำให้หลอดไฟสว่างได้?",
+                diagramType: "gap_x",
+                options: ["ก. ยางลบ", "ข. แผ่นอลูมิเนียม", "ค. ไม้บรรทัดพลาสติก", "ง. แท่งแก้ว"],
+                answer: 1,
+                exp: "แผ่นอลูมิเนียมเป็นโลหะที่เป็น 'ตัวนำไฟฟ้า' สามารถนำมากระทบเชื่อมให้กระแสไฟไหลครบวงจรได้"
+            },
+            {
+                q: "10. นักเรียนต่อวงจรไฟฟ้าแล้วหลอดไฟไม่สว่าง ทั้งที่เซลล์ไฟฟ้าและหลอดไฟใช้การได้ตามปกติ ควรตรวจสอบสิ่งใดเป็นอันดับแรก?",
+                options: ["ก. สีของเซลล์ไฟฟ้า", "ข. รูปร่างภายนอกของสวิตช์", "ค. สีของฉนวนหุ้มสายไฟฟ้า", "ง. ความต่อเนื่องของวงจรและจุดเชื่อมต่อสายไฟฟ้า"],
+                answer: 3,
+                exp: "ควรตรวจสอบความต่อเนื่องของวงจร และจุดเชื่อมต่อสายไฟฟ้าว่าหลวม หลุด หรือเช็ดฉนวนหุ้มไม่เรียบร้อยหรือไม่"
+            },
+            {
+                q: "11. พิจารณาแผนภาพการต่อเซลล์ไฟฟ้าทั้ง 4 แบบ แบบใดเป็นการต่อเซลล์ไฟฟ้าแบบอนุกรมที่เสริมกันอย่างถูกต้อง?",
+                diagramType: "series_batteries",
+                options: ["ก. แผนภาพ ก", "ข. แผนภาพ ข", "ค. แผนภาพ ค", "ง. แผนภาพ ง"],
+                answer: 0,
+                exp: "การต่อเซลล์ไฟฟ้าแบบอนุกรมให้เสริมกัน ต้องนำขั้วต่างกันมาต่อเรียงกัน (ขั้วบวกของเซลล์แรกต่อกับขั้วลบของเซลล์ถัดไป) ดังแผนภาพ ก"
+            },
+            {
+                q: "12. หากเพิ่มจำนวนเซลล์ไฟฟ้าชนิดเดียวกันที่ต่อแบบอนุกรมในทิศทางเดียวกัน จะเกิดผลอย่างไรกับหลอดไฟ?",
+                options: ["ก. หลอดไฟฟ้าสว่างน้อยลง", "ข. หลอดไฟฟ้าดับทันที", "ค. หลอดไฟฟ้าสว่างมากขึ้น", "ง. หลอดไฟฟ้าไม่เกิดการเปลี่ยนแปลง"],
+                answer: 2,
+                exp: "การเพิ่มจำนวนเซลล์ไฟฟ้าแบบอนุกรม จะทำให้แรงดันไฟฟ้าและพลังงานไฟฟ้าในวงจรเพิ่มขึ้น หลอดไฟจึงสว่างมากขึ้น"
+            },
+            {
+                q: "13. หากต้องการศึกษาผลของ 'จำนวนเซลล์ไฟฟ้าต่อความสว่างของหลอดไฟ' ตัวแปรต้นคือข้อใด?",
+                options: ["ก. ความสว่างของหลอดไฟฟ้า", "ข. จำนวนเซลล์ไฟฟ้า", "ค. ชนิดของหลอดไฟฟ้า", "ง. ความยาวของสายไฟฟ้า"],
+                answer: 1,
+                exp: "ตัวแปรต้น คือ สิ่งที่เรากำหนดให้แตกต่างกันในการทดลอง นั่นคือ 'จำนวนเซลล์ไฟฟ้า'"
+            },
+            {
+                q: "14. ในการทดลองศึกษาผลของจำนวนเซลล์ไฟฟ้าต่อความสว่างของหลอดไฟ สิ่งใดควรควบคุมให้เหมือนกัน?",
+                options: ["ก. จำนวนเซลล์ไฟฟ้า", "ข. ความสว่างที่สังเกตได้", "ค. ผลการทดลอง", "ง. ชนิดและพิกัดของหลอดไฟฟ้า"],
+                answer: 3,
+                exp: "ตัวแปรควบคุม คือ สิ่งที่ต้องจัดให้เหมือนกัน เช่น ชนิดและขนาดของหลอดไฟฟ้า สายไฟ เพื่อไม่ให้ผลการทดลองคลาดเคลื่อน"
+            },
+            {
+                q: "15. จากตารางการทดลอง (1 เซลล์=สว่างน้อย, 2 เซลล์=สว่างปานกลาง, 3 เซลล์=สว่างมาก) สรุปผลได้อย่างไร?",
+                options: ["ก. ในชุดการทดลองนี้ เมื่อเพิ่มจำนวนเซลล์ไฟฟ้า หลอดไฟฟ้าจะสว่างขึ้น", "ข. จำนวนเซลล์ไฟฟ้าไม่มีผลต่อความสว่าง", "ค. การใช้เซลล์ไฟฟ้า 1 เซลล์ทำให้สว่างที่สุด", "ง. การเพิ่มจำนวนเซลล์ไฟฟ้าทำให้หลอดไฟดับเสมอ"],
+                answer: 0,
+                exp: "ผลสรุปการทดลองพบว่า การเพิ่มจำนวนเซลล์ไฟฟ้าแบบอนุกรมช่วยเพิ่มพลังงานไฟฟ้า ส่งผลให้หลอดไฟสว่างมากขึ้น"
+            },
+            {
+                q: "16. พิจารณาการใส่เซลล์ไฟฟ้าลงในกระบอกไฟฉาย ช่องใส่กำหนดขั้วลบทางซ้ายและขั้วบวกทางขวา ควรเลือกใส่แบบใด?",
+                diagramType: "flashlight_battery",
+                options: ["ก. แบบ ก", "ข. แบบ ข", "ค. แบบ ค", "ง. แบบ ง"],
+                answer: 2,
+                exp: "แบบ ค ใส่เซลล์ไฟฟ้าถูกต้องตามตำแหน่งขั้ว (ซ้ายสุดเป็นลบ ขวาสุดเป็นบวก) และเรียงต่อกันอย่างถูกต้อง"
+            },
+            {
+                q: "17. ไฟฉายที่ออกแบบให้ใช้เซลล์ไฟฟ้า 2 เซลล์ต่อแบบอนุกรม ควรใส่เซลล์ไฟฟ้าอย่างไร?",
+                options: ["ก. ใส่เพียงเซลล์เดียวแล้วเว้นช่องว่างไว้", "ข. ใส่เซลล์ไฟฟ้าตามชนิดและจำนวนที่กำหนด พร้อมจัดขั้วให้ถูกต้อง", "ค. ใส่เซลล์ไฟฟ้าที่หมดพลังงานแล้วทั้งสองเซลล์", "ง. เพิ่มจำนวนเซลล์ไฟฟ้าให้มากที่สุดโดยไม่คำนึงถึงขั้ว"],
+                answer: 1,
+                exp: "ต้องใส่เซลล์ไฟฟ้าครบตามจำนวน และหันขั้วไฟฟ้าบวก-ลบ ให้ต่อเสริมกันตามที่อุปกรณ์กำหนด"
+            },
+            {
+                q: "18. การทดลองเปรียบเทียบผลของการต่อหลอดไฟฟ้าแบบอนุกรมและแบบขนาน ควรกำหนดสิ่งใดเป็นตัวแปรต้น?",
+                options: ["ก. จำนวนหลอดไฟฟ้า", "ข. จำนวนเซลล์ไฟฟ้า", "ค. ชนิดของหลอดไฟฟ้า", "ง. รูปแบบการต่อหลอดไฟฟ้า"],
+                answer: 3,
+                exp: "การเปรียบเทียบประเภทวงจร ตัวแปรต้นที่ต้องจัดให้แตกต่างกันคือ 'รูปแบบการต่อหลอดไฟฟ้า' (อนุกรม หรือ ขนาน)"
+            },
+            {
+                q: "19. พิจารณาวงจรหลอดไฟ L1, L2, L3 ต่อเรียงอนุกรมกัน หากถอดหลอดไฟ L2 ออก จะเกิดผลอย่างไร?",
+                diagramType: "series_3bulbs",
+                options: ["ก. L1 และ L3 ดับทั้งสองดวง", "ข. L1 สว่าง แต่ L3 ดับ", "ค. L1 ดับ แต่ L3 สว่าง", "ง. L1 และ L3 ยังสว่างทั้งสองดวง"],
+                answer: 0,
+                exp: "การต่อแบบอนุกรมมีกระแสไฟไหลทางเดียว หากถอด L2 ออก วงจรจะขาดทันที ทำให้ L1 และ L3 ดับทั้งหมด"
+            },
+            {
+                q: "20. เพราะเหตุใดเมื่อถอดหลอดไฟฟ้าดวงหนึ่งออกจากวงจรอนุกรม หลอดไฟฟ้าที่เหลือจึงดับทั้งหมด?",
+                options: ["ก. เซลล์ไฟฟ้าหมดพลังงานทันที", "ข. สายไฟฟ้ากลายเป็นฉนวนไฟฟ้า", "ค. เส้นทางการไหลของกระแสไฟฟ้าขาดออกจากกัน", "ง. หลอดไฟฟ้าที่เหลือมีพลังงานเพิ่มขึ้นทันที"],
+                answer: 2,
+                exp: "เพราะกระแสไฟฟ้าในวงจรอนุกรมไหลผ่านหลอดไฟทุกดวงเป็นเส้นทางเดียว เมื่อถอดดวงใดออก เส้นทางไหลของกระแสไฟจะขาดลง"
+            },
+            {
+                q: "21. แผนภาพใดแสดงการต่อหลอดไฟฟ้า 2 ดวงแบบขนาน?",
+                diagramType: "parallel_choice",
+                options: ["ก. แผนภาพ ก", "ข. แผนภาพ ข", "ค. แผนภาพ ค", "ง. แผนภาพ ง"],
+                answer: 3,
+                exp: "แผนภาพ ง เป็นการต่อหลอดไฟฟ้าแบบขนาน สังเกตจากมีสายไฟแยกไหลออกเป็น 2 แขนงคร่อมกัน"
+            },
+            {
+                q: "22. การต่อหลอดไฟฟ้าแบบขนานมีลักษณะสำคัญอย่างไร?",
+                options: ["ก. มีกระแสไฟฟ้าไหลได้หลายเส้นทาง", "ข. มีกระแสไฟฟ้าไหลได้เพียงเส้นทางเดียว", "ค. หลอดไฟฟ้าทุกดวงดับพร้อมกันเสมอ", "ง. ไม่จำเป็นต้องมีแหล่งกำเนิดไฟฟ้า"],
+                answer: 0,
+                exp: "ลักษณะเด่นของวงจรขนานคือ มีเส้นทางให้กระแสไฟฟ้าแยกไหลได้หลายเส้นทางตามจำนวนแขนง"
+            },
+            {
+                q: "23. พิจารณาวงจรขนานหลอด L1, L2, L3 หากถอดหลอด L2 ออกจากวงจร จะเกิดผลอย่างไร?",
+                diagramType: "parallel_3bulbs",
+                options: ["ก. หลอดไฟฟ้าทุกดวงดับ", "ข. L1 ดับ แต่ L3 ยังสว่าง", "ค. L1 และ L3 ยังสว่างได้ทั้งสองดวง", "ง. L1 ยังสว่าง แต่ L3 ดับ"],
+                answer: 2,
+                exp: "ถอด L2 ออก แขนงของ L1 และ L3 ยังคงเป็นวงจรปิด กระแสไฟฟ้ายังคงไหลผ่านได้ตามปกติ จึงสว่างทั้งสองดวง"
+            },
+            {
+                q: "24. เพราะเหตุใดเมื่อถอดหลอดไฟดวงหนึ่งออกจากวงจรขนาน หลอดไฟในแขนงอื่นจึงยังสว่างได้?",
+                options: ["ก. เซลล์ไฟฟ้าสร้างพลังงานเพิ่มขึ้นทันที", "ข. แขนงอื่นยังคงมีเส้นทางให้กระแสไฟฟ้าไหลครบวงจร", "ค. หลอดไฟฟ้าที่เหลือผลิตไฟฟ้าได้เอง", "ง. กระแสไฟฟ้าไม่จำเป็นต้องไหลครบวงจร"],
+                answer: 1,
+                exp: "เพราะแขนงอื่นยังมีสายไฟเชื่อมต่อครบวงจรกับแหล่งกำเนิดไฟฟ้า กระแสไฟจึงยังคงไหลได้"
+            },
+            {
+                q: "25. พิจารณาวงจรขนานที่มีสวิตช์ S1 คุม L1 และ S2 คุม L2 หาก S1 เปิด (วงจรขาด) และ S2 ปิด (วงจรปิด) จะเกิดผลอย่างไร?",
+                diagramType: "parallel_switches",
+                options: ["ก. L1 และ L2 สว่างทั้งสองดวง", "ข. L1 และ L2 ดับทั้งสองดวง", "ค. L1 สว่าง แต่ L2 ดับ", "ง. L1 ดับ แต่ L2 สว่าง"],
+                answer: 3,
+                exp: "S1 เปิด (วงจรขาด) ทำให้หลอด L1 ดับ ส่วน S2 ปิด (วงจรปิด) ทำให้กระแสไฟไหลผ่าน L2 สว่างได้"
+            },
+            {
+                q: "26. นักเรียนทดลองต่อหลอดไฟ 2 ดวง เมื่อถอดดวงหนึ่งออก อีกดวงยังสว่างอยู่ ข้อสรุปใดถูกต้อง?",
+                options: ["ก. หลอดไฟฟ้าต่อแบบขนาน", "ข. หลอดไฟฟ้าต่อแบบอนุกรม", "ค. หลอดไฟฟ้าไม่ต้องใช้พลังงานไฟฟ้า", "ง. วงจรไฟฟ้าไม่มีแหล่งกำเนิดไฟฟ้า"],
+                answer: 0,
+                exp: "การถอดหลอดไฟดวงหนึ่งออกแล้วหลอดไฟที่เหลือยังสว่างอยู่ เป็นสมบัติเฉพาะของการต่อวงจรแบบขนาน"
+            },
+            {
+                q: "27. เพราะเหตุใดจึงนิยมต่อหลอดไฟฟ้าภายในบ้านแบบขนาน?",
+                options: ["ก. เพื่อให้หลอดไฟทุกดวงดับพร้อมกัน", "ข. เพื่อให้หลอดไฟทุกดวงต้องเปิดพร้อมกัน", "ค. เพื่อให้หลอดไฟฟ้าแต่ละดวงสามารถทำงานแยกกันได้", "ง. เพื่อให้ใช้สายไฟฟ้าเพียงเส้นเดียว"],
+                answer: 2,
+                exp: "การต่อแบบขนานช่วยให้เครื่องใช้ไฟฟ้าและหลอดไฟแต่ละจุดในบ้าน สามารถเปิด-ปิด แยกกันได้อย่างอิสระ หากเครื่องหนึ่งเสีย เครื่องอื่นยังทำงานได้"
+            },
+            {
+                q: "28. ต้องการสร้างบ้านจำลองที่มีหลอดไฟ 2 ดวง และสามารถเปิด-ปิดแต่ละดวงได้อย่างอิสระ ควรเลือกแผนภาพใด?",
+                diagramType: "house_switches",
+                options: ["ก. แผนภาพ ก (ใช้สวิตช์ตัวเดียว)", "ข. แผนภาพ ข (มีสวิตช์ควบคุมแยกในแต่ละแขนง)", "ค. แผนภาพ ค (ไม่มีสวิตช์)", "ง. แผนภาพ ง (ใช้สวิตช์ร่วม)"],
+                answer: 1,
+                exp: "แผนภาพ ข ต่อแบบขนานและมีสวิตช์ติดแยกในแต่ละแขนง ทำให้เปิด-ปิดหลอดไฟแต่ละดวงได้อย่างอิสระ"
+            },
+            {
+                q: "29. จากตารางผลการทดลอง (วงจร A ถอด 1 หลอด ดับหมด, วงจร B ถอด 1 หลอด ที่เหลือยังสว่าง) หากเลือกวงจรติดในบ้าน ควรเลือกแบบใด?",
+                options: ["ก. วงจร A เพราะเป็นวงจรขนาน", "ข. วงจร A เพราะหลอดไฟดับพร้อมกัน", "ค. วงจร B เพราะเป็นวงจรอนุกรม", "ง. วงจร B เพราะเป็นวงจรขนาน"],
+                answer: 3,
+                exp: "ควรเลือกวงจร B ซึ่งเป็นการต่อแบบขนาน เพราะเมื่อถอดหรือหลอดไฟดวงหนึ่งเสีย หลอดไฟที่เหลือภายในบ้านยังคงใช้งานสว่างได้ตามปกติ"
+            },
+            {
+                q: "30. นักเรียนพบว่าสายไฟฟ้าของชุดทดลองมีฉนวนหุ้มชำรุดจนเห็นโลหะด้านใน ควรปฏิบัติอย่างไร?",
+                options: ["ก. หยุดการทดลองและแจ้งครูให้ตรวจสอบก่อนใช้งาน", "ข. ใช้มือจับลวดโลหะเพื่อตรวจสอบกระแสไฟฟ้า", "ค. ใช้น้ำราดบริเวณสายไฟฟ้าที่ชำรุด", "ง. เพิ่มจำนวนเซลล์ไฟฟ้าแล้วทดลองต่อทันที"],
+                answer: 0,
+                exp: "เพื่อความปลอดภัยจากไฟช็อต ไฟรั่ว ควรหยุดทดลองทันทีและแจ้งครูผู้สอนเปลี่ยนสายไฟใหม่"
             }
         ];
 
         let currentQIndex = 0;
         let quizScore = 0;
+        let activeQuizLength = 30;
 
-        function startQuiz() {
-            currentQIndex = 0;
+        function startQuiz(startIdx = 0, length = 30) {
+            currentQIndex = startIdx;
             quizScore = 0;
+            activeQuizLength = Math.min(length, quizQuestions.length);
             document.getElementById('quiz-intro').classList.add('hidden');
             document.getElementById('quiz-result').classList.add('hidden');
             document.getElementById('quiz-body').classList.remove('hidden');
@@ -851,9 +1080,20 @@
 
         function showQuestion() {
             const qData = quizQuestions[currentQIndex];
-            document.getElementById('quiz-progress').innerText = `ข้อ ${currentQIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-progress').innerText = `ข้อ ${currentQIndex + 1} / ${activeQuizLength}`;
             document.getElementById('quiz-score-live').innerText = `คะแนน: ${quizScore}`;
             document.getElementById('quiz-question').innerText = qData.q;
+            
+            // Render Quiz Diagram if needed
+            const diagramBox = document.getElementById('quiz-diagram-box');
+            if (qData.diagramType) {
+                diagramBox.classList.remove('hidden');
+                diagramBox.innerHTML = renderQuizDiagram(qData.diagramType);
+            } else {
+                diagramBox.classList.add('hidden');
+                diagramBox.innerHTML = '';
+            }
+
             document.getElementById('quiz-explanation').classList.add('hidden');
             document.getElementById('quiz-next-btn').classList.add('hidden');
             
@@ -867,6 +1107,106 @@
                 btn.onclick = () => checkAnswer(idx, btn);
                 optionsContainer.appendChild(btn);
             });
+        }
+
+        function renderQuizDiagram(type) {
+            if (type === 'battery' || type === 'switch' || type === 'gap_x') {
+                return `
+                    <svg viewBox="0 0 300 120" class="w-full max-w-[240px] h-24">
+                        <rect x="10" y="10" width="280" height="100" fill="none" stroke="#0270c7" stroke-width="3" rx="10"/>
+                        <circle cx="150" cy="10" r="14" fill="#fef08a" stroke="#0270c7" stroke-width="2"/>
+                        <text x="150" y="14" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706">💡</text>
+                        ${type === 'battery' ? `
+                            <g transform="translate(150, 110)">
+                                <rect x="-24" y="-12" width="48" height="24" rx="4" fill="#1e293b"/>
+                                <text x="0" y="5" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="15">X</text>
+                            </g>
+                        ` : (type === 'switch' ? `
+                            <g transform="translate(70, 110)">
+                                <line x1="-15" y1="0" x2="15" y2="-12" stroke="#ef4444" stroke-width="3"/>
+                                <circle cx="-15" cy="0" r="3" fill="#1e293b"/>
+                                <circle cx="15" cy="0" r="3" fill="#1e293b"/>
+                                <text x="0" y="-18" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">อุปกรณ์ X</text>
+                            </g>
+                        ` : `
+                            <g transform="translate(70, 110)">
+                                <rect x="-20" y="-8" width="40" height="16" fill="#ffffff" stroke="#ef4444" stroke-width="2" stroke-dasharray="4"/>
+                                <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="#ef4444">ช่อง X</text>
+                            </g>
+                        `)}
+                    </svg>
+                `;
+            } else if (type === 'ab_switches') {
+                return `
+                    <div class="flex items-center justify-center gap-4 text-xs font-bold text-slate-600">
+                        <div class="text-center">
+                            <svg viewBox="0 0 140 90" class="w-28 h-20">
+                                <rect x="10" y="10" width="120" height="70" fill="none" stroke="#0270c7" stroke-width="2"/>
+                                <circle cx="70" cy="10" r="10" fill="#fef08a" stroke="#0270c7" stroke-width="1.5"/>
+                                <line x1="30" y1="80" x2="60" y2="80" stroke="#10b981" stroke-width="3"/>
+                            </svg>
+                            <span>วงจร A (สวิตช์ปิด)</span>
+                        </div>
+                        <div class="text-center">
+                            <svg viewBox="0 0 140 90" class="w-28 h-20">
+                                <rect x="10" y="10" width="120" height="70" fill="none" stroke="#64748b" stroke-width="2"/>
+                                <circle cx="70" cy="10" r="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="30" y1="80" x2="50" y2="68" stroke="#ef4444" stroke-width="3"/>
+                            </svg>
+                            <span>วงจร B (สวิตช์เปิด)</span>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'series_batteries' || type === 'flashlight_battery') {
+                return `
+                    <div class="grid grid-cols-2 gap-2 text-[11px] font-bold text-slate-600">
+                        <div class="border p-1.5 rounded-xl text-center bg-white">
+                            <span>ก. (+ -) (+ -)</span>
+                            <div class="mt-1 text-emerald-600">[- +] [- +] (ถูกต้อง)</div>
+                        </div>
+                        <div class="border p-1.5 rounded-xl text-center bg-white">
+                            <span>ข. (+ -) (- +)</span>
+                            <div class="mt-1 text-rose-500">[- +] [+ -] (ผิดขั้ว)</div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'series_3bulbs' || type === 'parallel_3bulbs') {
+                return `
+                    <div class="text-center text-xs font-bold text-brand-600">
+                        <svg viewBox="0 0 260 90" class="w-56 h-20">
+                            ${type === 'series_3bulbs' ? `
+                                <rect x="10" y="10" width="240" height="70" fill="none" stroke="#0270c7" stroke-width="2"/>
+                                <circle cx="60" cy="10" r="10" fill="#fef08a" stroke="#0270c7" stroke-width="1.5"/>
+                                <text x="60" y="32" text-anchor="middle" font-size="10">L1</text>
+                                <circle cx="130" cy="10" r="10" fill="#f43f5e" stroke="#f43f5e" stroke-width="1.5"/>
+                                <text x="130" y="32" text-anchor="middle" font-size="10" fill="#f43f5e">L2 (ถอดออก)</text>
+                                <circle cx="200" cy="10" r="10" fill="#fef08a" stroke="#0270c7" stroke-width="1.5"/>
+                                <text x="200" y="32" text-anchor="middle" font-size="10">L3</text>
+                            ` : `
+                                <line x1="20" y1="15" x2="240" y2="15" stroke="#0270c7" stroke-width="2"/>
+                                <line x1="20" y1="45" x2="240" y2="45" stroke="#0270c7" stroke-width="2"/>
+                                <line x1="20" y1="75" x2="240" y2="75" stroke="#0270c7" stroke-width="2"/>
+                                <line x1="20" y1="15" x2="20" y2="75" stroke="#0270c7" stroke-width="2"/>
+                                <line x1="240" y1="15" x2="240" y2="75" stroke="#0270c7" stroke-width="2"/>
+                                <circle cx="130" cy="15" r="8" fill="#fef08a" stroke="#0270c7"/>
+                                <circle cx="130" cy="45" r="8" fill="#e2e8f0" stroke="#f43f5e"/>
+                                <circle cx="130" cy="75" r="8" fill="#fef08a" stroke="#0270c7"/>
+                            `}
+                        </svg>
+                    </div>
+                `;
+            } else if (type === 'parallel_choice' || type === 'parallel_switches' || type === 'house_switches') {
+                return `
+                    <div class="text-center text-xs font-bold text-brand-600">
+                        <svg viewBox="0 0 200 90" class="w-48 h-20">
+                            <path d="M 20 20 L 180 20 M 20 70 L 180 70 M 20 20 L 20 70 M 180 20 L 180 70" fill="none" stroke="#0270c7" stroke-width="2"/>
+                            <circle cx="100" cy="20" r="8" fill="#fef08a" stroke="#0270c7"/>
+                            <circle cx="100" cy="70" r="8" fill="#fef08a" stroke="#0270c7"/>
+                        </svg>
+                    </div>
+                `;
+            }
+            return `<div class="text-xs text-slate-400 py-1">[ แผนภาพประกอบโจทย์ข้อสอบ สสวท. ]</div>`;
         }
 
         function checkAnswer(chosenIdx, btnElement) {
@@ -897,7 +1237,7 @@
 
         function nextQuestion() {
             currentQIndex++;
-            if (currentQIndex < quizQuestions.length) {
+            if (currentQIndex < activeQuizLength) {
                 showQuestion();
             } else {
                 showQuizResult();
@@ -910,14 +1250,16 @@
             resultDiv.classList.remove('hidden');
 
             document.getElementById('quiz-final-score').innerText = quizScore;
+            document.getElementById('quiz-total-score').innerText = activeQuizLength;
             const msg = document.getElementById('quiz-result-msg');
             
-            if (quizScore === 5) {
-                msg.innerText = "ยอดเยี่ยมมาก! คุณเข้าใจเรื่องวงจรไฟฟ้าเป็นอย่างดี พร้อมสอบ 100%";
-            } else if (quizScore >= 3) {
-                msg.innerText = "เก่งมาก! ทบทวนบทเรียนอีกเล็กน้อยเพื่อเพิ่มความแม่นยำนะครับ";
+            const pct = (quizScore / activeQuizLength) * 100;
+            if (pct >= 80) {
+                msg.innerText = "ยอดเยี่ยมมาก! คุณทำคะแนนได้ในระดับเกียรตินิยม พร้อมสำหรับสอบวิทยาศาสตร์ สสวท. ป.6";
+            } else if (pct >= 50) {
+                msg.innerText = "ผ่านเกณฑ์ดีมาก! ทบทวนข้อที่ผิดเพิ่มเติมในสรุปบทเรียนเพื่อความแม่นยำเต็ม 100%";
             } else {
-                msg.innerText = "ลองกลับไปทดลองเพิ่มเติมในห้องจำลอง แล้วมาทำใหม่อีกครั้งนะ!";
+                msg.innerText = "พยายามอีกนิดนะ! ลองกลับไปทดลองทำในห้องจำลอง แล้วมาทำแบบทดสอบใหม่อีกครั้ง";
             }
         }
 
